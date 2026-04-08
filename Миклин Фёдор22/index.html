@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Музей истории школы №20 и боевой славы А.И. Покрышкина</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #fef9ef;
+            font-family: 'Inter', sans-serif;
+            color: #2c2418;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .bg-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBmaWxsPSIjZTBlMGQwIiBmaWxsLW9wYWNpdHk9IjAuMTUiIGQ9Ik0wIDBoNDB2NDBIMHoiLz48cGF0aCBkPSJNMzAgMTBhNSA1IDAgMSAwIDAgMTAgNSA1IDAgMCAwIDAtMTB6TTEwIDMwYTUgNSAwIDEgMCAwIDEwIDUgNSAwIDAgMCAwLTEweiIgZmlsbD0iI2I4YThhMCIgZmlsbC1vcGFjaXR5PSIwLjA2Ii8+PC9zdmc+');
+            pointer-events: none;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            border-bottom: 2px solid #dac8a7;
+            margin-bottom: 3rem;
+            background: rgba(254, 249, 239, 0.75);
+            border-radius: 64px 64px 32px 32px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #7a5a3a, #b48c5c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #5e4b2e;
+            margin-top: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .badge-era {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.8rem 0 0.5rem;
+        }
+        .badge {
+            background: #e7dcc8;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #4a3520;
+            box-shadow: inset 0 -1px 0 #cfbc9a;
+        }
+        .grid-main {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+        .card {
+            background: #fffef7;
+            border-radius: 32px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.02);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #ece1cf;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            padding: 1.8rem 2rem 0.5rem;
+            border-bottom: 1px solid #f0e5d4;
+        }
+        .card-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #6b4c2c;
+            border-left: 5px solid #c2a15b;
+            padding-left: 1rem;
+        }
+        .card-content {
+            padding: 1.5rem 2rem 2rem;
+        }
+        .img-
+
+
+placeholder {
+            background: #e9e0d0;
+            border-radius: 24px;
+            margin: 1rem 0 1.5rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            aspect-ratio: 16 / 9;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            background-color: #ddceb4;
+        }
+        .img-caption {
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 0.3rem;
+            color: #8f7a5c;
+        }
+        .quote-text {
+            background: #f7f1e2;
+            padding: 1.2rem 1.8rem;
+            border-radius: 48px 24px 48px 24px;
+            font-style: italic;
+            font-weight: 500;
+            margin: 1rem 0;
+            border-left: 6px solid #c2a15b;
+        }
+        .teacher-grid, .museum-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .teacher-card {
+            background: #faf5ea;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .hero-badge {
+            background: #2c2418;
+            color: #f7e9d7;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: #e9deca;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #a5723e;
+        }
+        /* Стили для галереи-миниатюр (как в блоке 1920-1930) */
+        .gallery-mini {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0 1rem;
+            flex-wrap: wrap;
+        }
+        .gallery-mini div {
+            flex: 1;
+            min-width: 130px;
+            background: #ddd0ba;
+            border-radius: 20px;
+            aspect-ratio: 4/3;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        .gallery-mini div:hover {
+            transform: scale(1.02);
+        }
+        .museum-expo {
+            background: #f5efe2;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+        .hero-special {
+            background: linear-gradient(145deg, #f3ebdb, #fff6ea);
+        }
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            border-top: 1px solid #ddcfb5;
+            padding-top: 2rem;
+            color: #7e6a4c;
+            font-size: 0.85rem;
+        }
+        
+        
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #e2d2ba, transparent);
+        }
+        .flex-icons {
+            display: flex;
+            gap: 1.8rem;
+            justify-content: center;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .icon-item {
+            text-align: center;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-texture"></div>
+<div class="container">
+    <div class="hero hero-special">
+        <h1>Музей истории школы №20
+и боевой славы <span style="white-space: nowrap;">А.И. Покрышкина</span></h1>
+        <p>МБОУ СОШ №20 г. Кирова — живая летопись от Высшего начального училища 1904 года до современного музея трижды Героя СССР</p>
+        <div class="badge-era">
+            <span class="badge"><i class="fas fa-school"></i> 1904 — училище</span>
+            <span class="badge"><i class="fas fa-train"></i> Железнодорожная школа</span>
+            <span class="badge"><i class="fas fa-star"></i> 1987 — открыт музей Покрышкина</span>
+            <span class="badge"><i class="fas fa-medal"></i> Трижды Герой СССР</span>
+        </div>
+        <div class="hero-badge"><i class="fas fa-plane"></i> Гимнастёрка А.И. Покрышкина 1944 г. — главная реликвия</div>
+    </div>
+
+    <div class="grid-main">
+        <!-- БЛОК 1: История школы с 1904 по 1918 (как в 1920-1930: две мини + одна большая) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-landmark"></i> От высшего училища до школы нового века</h2>
+            </div>
+            <div class="card-content">
+                <!-- галерея миниатюр (2 картинки) -->
+                <div class="gallery-mini">
+                    <div style="background-image: url('Z-ueSf3NaI7mA4nPkP1LYfy_uhGzL-widgQMjcCJGM18P7ESgo7dlDmyArIhmWplyJfKccJw1zm0RO1uKPDwpn__.jpg');"></div>
+                    <div style="background-image: url('6dBlFt8Cp24jk5LqApUeW0f8OlLiAzoGrW6weItH9aIOD385qvexk_5ll0olGqZmSVmsO4r-DQ57VHXlaeRKp-NM.jpg');"></div>
+                </div>
+                <!-- крупная картинка -->
+                <div class="img-placeholder" style="background-image: url('https://placehold.co/800x450/cdb89a/9a7548?text=Старое+здание+школы+1920-е'); background-size: cover;"></div>
+                <div class="img-caption">Одно из первых зданий школы, 1920-е годы</div>
+                <p><strong>1904 год</strong> — основано «Высшее начальное училище» (английское) для детей железнодорожников. Занятия проходили в приспособленных помещениях, а первые выпускники вспоминали, как учились вместе с пожилыми преподавателями. В 1917 году построили деревянное здание, где начала работать начальная школа. Здесь же свой путь начала <strong>Уральская Церковь Димитриевская</strong> — одна из первых учительниц.</p>
+                <div class="quote-text"><i class="fas fa-quote-left"></i> «В 1923–24 годах школа находилась в здании по ул. 8 Марта, 133. В доме престарелых (1906 г.) на втором этаже была церковь, колокола висели до 1936 года. Ребята забирались туда и звонили…»</div>
+                <p><strong>5 октября 1918 года</strong> — училище преобразовали в среднюю школу второй ступени. Первый директор <strong>Мальцев Павел Константинович</strong> преподавал русский язык и литературу. В дружном коллективе: Куликов В.В., Тронов Н.Н. (математика), Смирнов В.В. (история), Микина А.Н. (география), художник <strong>Демонин Алексей Николаевич</strong> (рисование). Время было тяжёлое: холод, писали на обёрточной бумаге, не хватало учебников, но школа жила.</p>
+            </div>
+        </div>
+
+        <!-- БЛОК 2: 1920–1930 годы (оригинальный стиль, оставлен без изменений) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-bicycle"></i> 1920–1930: школа бедная, но с большим сердцем</h2>
+            </div>
+            <div class="card-content">
+                <div class="gallery-mini">
+                    <div style="background-image: url('YSW1rzBGItI1vW6nmnaYrrrG80pXNm-SwpPG1gz1_PBHr5nmeCAsAXwDCXSw4CTulOgPfzWTxeuufAxEo_mYPtx6.jpg');"></div>
+                    <div style="background-image: url('nlV_O0Qg0Ag79iu7pWD0CZEURjvwdBJY-AwN1PCaF6H2GbI4RwGIMWNPPXPXFZBzmOXlPAIJRan-eUKnv9OkEv_B.jpg');"></div>
+                </div>
+                <div class="img-placeholder" style="background-image: url('https://placehold.co/800x450/cdbd9e/9a7548?text=Ученики+на+железной+дороге+1930'); background-size: cover;"></div>
+                <p>Каждый ученик получал <strong>100 граммов хлеба со сметаной и суп</strong>. Овощи выращивали на шко
+
+
+льном участке. Летом — лагеря и ликбез среди взрослых. В 1930 году школьники ездили в Ленинград на экскурсиях: школа имела отношение к железной дороге, поэтому предоставляли <strong>2 вагона</strong>, и поездки были бесплатными!</p>
+                <div class="stats">
+                    <div class="stat-item"><div class="stat-number">100 г</div><div>хлеба ежедневно</div></div>
+                    <div class="stat-item"><div class="stat-number">2 вагона</div><div>для экскурсий</div></div>
+                    <div class="stat-item"><div class="stat-number">1911–1960</div><div>Урванцева М.Д. учила 49 лет</div></div>
+                </div>
+                <p><strong>Мария Дмитриевна Урванцева</strong> — легендарная учительница начальных классов, работала с 1911 по 1960 год. Орден «Трудового Красного Знамени» (1948), почётный знак (1950). А в 1928 году в школе появилась военкомасская ячейка, один из первых жертвователей — <strong>Борис Качалов</strong>. Здесь ковались характеры будущих героев.</p>
+            </div>
+        </div>
+
+        <!-- БЛОК 3: Герой Советского Союза Лимонов И.Д. (две мини + одна большая) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-medal"></i> Ученики — участники ВОВ: Герой Лимонов И.Д.</h2>
+            </div>
+            <div class="card-content">
+                <div class="gallery-mini">
+                    <div style="background-image: url('https://avatars.mds.yandex.net/i?id=73dd4fbbc7384f33401f6d0a3f3ff90daaa1ac96-10274729-images-thumbs&n=13');"></div>
+                    <div style="background-image: url('https://avatars.mds.yandex.net/i?id=246bac3aa9421afe2a29d71d4f14d78ffb28ad5a-4353628-images-thumbs&n=13');"></div>
+                </div>
+                <div class="img-placeholder" style="background-image: url('https://placehold.co/800x450/c2a77e/9a6e40?text=Лимонов+Илья+Дмитриевич'); background-size: cover;"></div>
+                <div class="img-caption">Илья Дмитриевич Лимонов, Герой Советского Союза</div>
+                <p><strong>Лимонов Илья Дмитриевич</strong> — Герой Советского Союза, учился в школе №20 (ранее №7) в Брянске. Родился в 1924 году, после школы поступил в техникум, с началом войны — Рязанское училище. На фронте с 1943 года, командир стрелкового взвода. <strong>В ночь на 24 сентября 1943 года</strong> младший лейтенант Лимонов одним из первых форсировал Днепр, пулемётным огнём расчищая путь. Был ранен, награждён Звездой Героя 23 октября 1943 года. После госпиталя освобождал Украину, Белоруссию, Польшу. Умер в 1991 году. Памятник герою установлен в Польше.</p>
+                <p><i class="fas fa-flag-checkered"></i> Среди других учеников-фронтовиков — <strong>Воева Гриша</strong>, восьмиклассник, ушедший на фронт. Вечная память героям!</p>
+            </div>
+        </div>
+
+        <!-- БЛОК 4: Музей Покрышкина (три мини + одна большая, чтобы охватить все фото) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-plane-departure"></i> Музей трижды Героя СССР А.И. Покрышкина</h2>
+            </div>
+            <div class="card-content">
+                <div class="gallery-mini">
+                    <div style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Alexander_Pokryshkin_4.jpg/960px-Alexander_Pokryshkin_4.jpg');"></div>
+                    <div style="background-image: url('8TAW8qteXZ3qQx3IfsT57A3cvZajE4is7yGeUTDulTWyaoRRBFqKnj8ypEncCmbk78TkGmMvzYGv__ZY12svPUae.jpg');"></div>
+                    <div style="background-image: url('Oiu4JV5BLm2SzK39ZZnqumoCfO3Wv0zqyOPf4_EAtzktivEkFlMGi8ZbmRMZm3c_pkXQjPvaTAYGyH5ha6HpSR1J.jpg');"></div>
+                </div>
+                <div class="img-placeholder" style="background-image: url('https://placehold.co/800x450/c0a575/9e784c?text=Музей+Покрышкина+в+школе'); background-size: cover;"></div>
+                <div class="img-caption">Музей боевой славы А.И. Покрышкина в школе №20</div>
+                <p><strong>1982 год</strong> — коллектив школы переехал в новое здание по улице Милицейской. Пионерская дружина решила бороться за право
+
+
+носить имя лётчика-аса А.И. Покрышкина. Ребята написали письмо прославленному асу, и он ответил согласием. После смерти легендарного лётчика пионеры школы вместе с его однополчанином <strong>А.Т. Черепановым</strong> в 1986 году поехали в Москву, встретились с вдовой Марией Кузьминичной Покрышкиной. Она передала школе личные вещи, фотографии, книги Александра Ивановича. Эти реликвии стали основой будущего музея.</p>
+                <div class="quote-text"><i class="fas fa-hand-holding-heart"></i> «Ученики нашей школы в гостях у Марии Кузьминичны Покрышкиной в Москве. А.Т. Черепанов передаёт подарок от ребят — портрет А.И. Покрышкина».</div>
+                <p><strong>Апрель 1987 года</strong> — при активном содействии Черепанова Александра Трофимовича, гвардии полковника авиации, ветерана ВОВ, однополчанина Покрышкина, музей был торжественно открыт в 20-й школе. Черепанов долгие годы шефствовал над музеем, проводил экскурсии, встречи. Умер в 2010 году, оставив бесценное наследие.</p>
+            </div>
+        </div>
+
+        <!-- БЛОК 5: Экспонаты, гимнастёрка, МиГ-3 (две мини + одна большая) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-archive"></i> Священные реликвии и новое дыхание</h2>
+            </div>
+            <div class="card-content">
+                <div class="museum-expo">
+                    <p><strong>⭐ Самый ценный экспонат — гимнастёрка А.И. Покрышкина</strong>, в которой он получал третью Звезду Героя Советского Союза в 1944 году. Подлинная вещь, хранимая в идеальных условиях.</p>
+                    <div class="flex-icons">
+                        <div class="icon-item"><i class="fas fa-lightbulb"></i> Фонарик</div>
+                        <div class="icon-item"><i class="fas fa-microphone-alt"></i> Ларингфон</div>
+                        <div class="icon-item"><i class="fas fa-map"></i> Планшет</div>
+                    </div>
+                    <p>Также в музее представлены: личные вещи лётчика времён Великой Отечественной войны, редкие фотографии, книги с автографами. В <strong>2016 году</strong> стенды и витрины музея были обновлены — теперь экспозиция выглядит современно и сохраняет историческую подлинность.</p>
+                </div>
+                <div class="gallery-mini">
+                    <div style="background-image: url('355G4GxqGf-rm9T34yPBsHpdTe9N8HbMRzwftEWnyMKnGUDEYS-dykyhusTQqmBQE8S1DiSEkmK7xZP_T-76qRyZ.jpg');"></div>
+                    <div style="background-image: url('8FToMrMYZvb6h6mpBduaEVgzaHh406l3MybhVKBu0BAIpdj_cM7GD6UTwG05VHluf6oFtOUjGSc6MCkXlF7Fxkwt.jpg');"></div>
+                </div>
+                <div class="img-placeholder" style="background-image: url('https://placehold.co/800x450/c09a60/a57a40?text=Гимнастёрка+Покрышкина'); background-size: cover;"></div>
+                <div class="img-caption">Гимнастёрка, в которой А.И. Покрышкин получал третью Звезду Героя</div>
+                <p><strong>Новосёлов Владимир Иванович</strong>, бывший военный лётчик, выпускник нашей школы, стал шефом обновлённого музея. Он передал в дар свой лётный шлем 1970–80-х годов. А в последние годы музей пополнился уникальным макетом: <strong>самолёт МиГ-3</strong>, на котором А.И. Покрышкин начинал летать в начале Великой Отечественной войны, был изготовлен мастерами детского технопарка «Кванториум». Теперь это украшение экспозиции.</p>
+                <div class="quote-text"><i class="fas fa-cogs"></i> «МиГ-3 — символ мужества и воздушной мощи, с которого начинал свой боевой путь великий ас».</div>
+            </div>
+        </div>
+
+        <!-- БЛОК 6: Юные хранители истории (две мини, но у нас одна, поэтому добавим вторую) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-users"></i> Юные хранители истории</h2>
+            </div>
+            <div class="card-content">
+                <div class="gallery-mini">
+                     <div style="background-image: url('Screenshot441.png');"></div>
+                    <div style="background-image: url('Screenshot_4.png');"></div>
+                </div>
+                <div class="img-placeholder" style="background-image: url('https://placehold.co/800x450/cfaf7e/b08750?text=Руководитель+музея+Шевнина+М.В.'); background-size: cover;"></div>
+                <div class="img-caption">Руководитель музея Марина Владимировна Шевнина с активом</div>
+                <p>Сегодня музей боевой славы живёт активной жизнью. Экскурсоводы музея — ученики 9б класса <strong>Кудин Георгий</strong> и <strong>Никулин Артём</strong>. С 2022 года они проводят увлекательные экскурсии для учащихся 3–4 классов, заражая их любовью к истории и гордостью за земляков.</p>
+                <p><strong>Директор школы Токменинов Сергей Владиславович</strong> вместе с активом музея поддерживает традиции и развивает экспозицию. Руководитель музея боевой славы и Зала истории школы — педагог-библиотекарь <strong>Шевнина Марина Владимировна</strong>. Благодаря её энтузиазму музей постоянно пополняется новыми материалами, проводятся уроки мужества и встречи с ветеранами.</p>
+                <div class="teacher-grid">
+                    <span class="teacher-card"><i class="fas fa-chalkboard-user"></i> Шевнина М.В. — руководитель музея</span>
+                    <span class="teacher-card"><i class="fas fa-user-graduate"></i> Токменинов С.В. — директор</span>
+                    <span class="teacher-card"><i class="fas fa-plane"></i> Новосёлов В.И. — лётчик-шеф</span>
+                    <span class="teacher-card"><i class="fas fa-star-of-life"></i> Черепанов А.Т. — основатель (†2010)</span>
+                </div>
+                <p>Актив музея участвует в городских конкурсах, Вахтах Памяти, проводит экскурсии для гостей города. Школа гордится тем, что в её стенах бережно хранят память о Покрышкине и обо всех героях, чьи судьбы связаны с учебным заведением.</p>
+            </div>
+        </div>
+
+        <!-- БЛОК 7: Педагогическая слава (две мини + текст, без большой картинки, но сделаем как в стиле) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-chalkboard"></i> Педагогическая слава и наследие</h2>
+            </div>
+            <div class="card-content">
+                <div class="gallery-mini">
+                    <div style="background-image: url('WQNgjqEkSvEACX0JGYAoWyIO4lva-DepxFYN60IjzvJhmg8I5vGPRvBgxqpmm6I63zsFVst9yiih9pctw4H1eVRA.jpg');"></div>
+                    <div style="background-image: url('G9xCm9c0TYBgPL9-ghSwt_u9eqYQWqIzBpiYmGTg02-ISpQHvJRysShZ9ba5FtHZH6rQV5bzjBRHUSTsgWEEwwl9.jpg');"></div>
+                </div>
+                <div class="img-placeholder" style="background-image: url('https://placehold.co/800x450/c9b184/a27846?text=Выпускники+школы+разных+лет'); background-size: cover;"></div>
+                <div class="img-caption">Выпускники школы №20 разных поколений</div>
+                <p>Первые учителя школы: Мальцев П.К., Куликов В.В., Тронов Н.Н., Микина А.Н., Смирнов В.В., Демонин А.Н. В непростые 20-е годы они создавали основу просвещения, а их воспитанники становились инженерами, архитекторами, лётчиками. Один из выпускников — <strong>Казанский Валютный Сертификат</strong> (будущий архитектор), <strong>Васильев Александр Тимофеевич</strong> — первый пионер школы и футболист команды «Динамо».</p>
+                <p>Сегодня эти традиции продолжает музейный комплекс: зал истории школы и музей Покрышкина объединены общей идеей патриотизма, преемственности поколений. Ежегодно 5 октября (день преобразования в школу II ступени) и 6 марта (день рождения А.И. Покрышкина) проходят торжественные мероприятия.</p>
+                <div class="stats">
+                    <div class="stat-item"><div class="stat-number">1904</div><div>год основания</div></div>
+                    <div class="stat-item"><div class="stat-number">1987</div><div>открытие музея Покрышкина</div></div>
+                    <div class="stat-item"><div class="stat-number">2022</div><div>юные экскурсоводы</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin: 3rem 0 1rem; background: #f3ecd9; border-radius: 48px; padding: 1.8rem; text-align: center;">
+        <i class="fas fa-quote-right" style="font-size: 2rem; opacity: 0.6; color: #b48c5c;"></i>
+        <p style="font-size: 1.2rem; font-weight: 500; max-width: 800px; margin: 0.5rem auto;">«Помнить прошлое, чтобы строить будущее. Музей боевой славы А.И. Покрышкина и история школы №20 — единая летопись мужества, знаний и любви к Отечеству».</p>
+        <p><i class="fas fa-plane"></i> <strong>Трижды Герой Советского Союза Александр Иванович Покрышкин — гордость нашей авиации, наставник для всех поколений учеников.</strong></p>
+    </div>
+
+    <footer>
+        <p><i class="far fa-copyright"></i> МБОУ СОШ №20 г. Кирова | Музей истории школы и боевой славы А.И. Покрышкина | Материалы 1904–2026 гг.</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-train"></i> <i class="fas fa-fighter-jet"></i> «От железнодорожного училища до космических высот» — вечная связь поколений</p>
+    </footer>
+</div>
+</body>
+</html>
+
+
+
